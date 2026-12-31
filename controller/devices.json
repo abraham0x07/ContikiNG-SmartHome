@@ -1,0 +1,27 @@
+{
+  "interface": "tun0",
+  "event_poll_seconds": 1.0,
+  "request_timeout_seconds": 3.0,
+  "devices": {
+    "temperature": {
+      "ip": "fd00::202:2:2:2",
+      "port": 5683
+    },
+    "lamp": {
+      "ip": "fd00::203:3:3:3",
+      "port": 5683
+    },
+    "door": {
+      "ip": "fd00::204:4:4:4",
+      "port": 5683
+    },
+    "fan": {
+      "ip": "fd00::205:5:5:5",
+      "port": 5683
+    },
+    "pir": {
+      "ip": "fd00::206:6:6:6",
+      "port": 5683
+    }
+  }
+}

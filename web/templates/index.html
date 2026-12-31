@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Smart Home Control</title><link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<header><div><span class="eyebrow">CONTIKI-NG · COOJA · IPv6</span><h1>Smart Home</h1>
+<p>Request-driven device control and security events</p></div><span class="live"><i></i> Dashboard online</span></header>
+<main>
+<section class="grid">
+  <article class="tile"><div class="tile-head"><span class="glyph">℃</span><span class="tag">SENSOR</span></div>
+    <h2>Temperature</h2><div class="reading" id="temperature">--<small> °C</small></div>
+    <p class="muted" id="temperature-note">Read only when requested</p><button onclick="getTemperature()">Refresh temperature</button></article>
+  <article class="tile"><div class="tile-head"><span class="glyph">☼</span><span class="tag">ACTUATOR</span></div>
+    <h2>Smart lamp</h2><div class="reading state" id="lamp-state">Unknown</div>
+    <div class="actions"><button onclick="putDevice('lamp',{state:'ON'})">Turn on</button><button class="secondary" onclick="putDevice('lamp',{state:'OFF'})">Turn off</button></div>
+    <button class="quiet" onclick="getDevice('lamp')">Read status</button></article>
+  <article class="tile"><div class="tile-head"><span class="glyph">⇧</span><span class="tag">ACTUATOR</span></div>
+    <h2>Smart door</h2><div class="reading state" id="door-state">Unknown</div>
+    <div class="actions"><button onclick="putDevice('door',{state:'OPEN'})">Open</button><button class="secondary" onclick="putDevice('door',{state:'CLOSED'})">Close</button></div>
+    <button class="quiet" onclick="getDevice('door')">Read status</button></article>
+  <article class="tile"><div class="tile-head"><span class="glyph">◉</span><span class="tag">ACTUATOR</span></div>
+    <h2>Smart fan</h2><div class="reading"><span id="fan-value">0</span><small>%</small></div>
+    <input id="fan-slider" type="range" min="0" max="100" value="0" oninput="document.getElementById('fan-value').textContent=this.value">
+    <button onclick="putDevice('fan',{rpm:Number(document.getElementById('fan-slider').value)})">Apply speed</button>
+    <button class="quiet" onclick="getDevice('fan')">Read status</button></article>
+  <article class="tile"><div class="tile-head"><span class="glyph">⌁</span><span class="tag">SECURITY</span></div>
+    <h2>Motion sensor</h2><div class="reading state" id="pir-state">Unknown</div>
+    <p class="muted">Motion state is read on demand. New motion edges arrive through the event queue.</p>
+    <button class="quiet" onclick="getDevice('pir')">Read PIR status</button></article>
+</section>
+<section class="security"><div class="section-head"><div><span class="eyebrow">LIVE EVENT FEED</span><h2>Security activity</h2></div><span class="tag">EVENTS ONLY</span></div>
+<div id="alert" class="alert hidden">Security event detected</div><ol id="history" class="history"><li class="empty">Waiting for security events…</li></ol></section>
+<div id="toast" role="status" class="toast"></div>
+</main><footer>CoAP over IPv6 · Routed through tun0 · No periodic sensor telemetry</footer>
+<script src="/static/js/app.js"></script>
+</body></html>
