@@ -1,0 +1,23 @@
+# Object files
+*.o
+*.obj
+
+# Shared libraries
+*.so
+*.so.*
+
+# Static libraries
+*.a
+
+# Executables
+*.exe
+
+# Compiled binaries
+*.bin
+*.elf
+*.hex
+
+# Debug files
+*.d
+*.map
+
