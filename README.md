@@ -37,11 +37,27 @@ telemetry. A successful event read acknowledges and clears that mote's queued ev
 * Contiki-NG checkout with Cooja and Java dependencies installed
 * `aiocoap` and Flask (the dashboard uses Server-Sent Events; no Flask-SocketIO dependency)
 
-## Setup
+## Setup & Install
+
+[reference] (https://docs.contiki-ng.org/en/develop/doc/getting-started/Toolchain-installation-on-Linux.html)
 
 ```bash
+cd $HOME
+
+git clone https://github.com/contiki-ng/contiki-ng.git
+
+cd contiki-ng
+
+git submodule update --init --recursive tools
+
+cd examples
+
+git clone https://github.com/abraham0x07/ContikiNG-SmartHome.git smart-home
+
 cd smart-home
+
 ./scripts/setup.sh
+
 ```
 
 Edit `controller/devices.json` with the real IPv6 addresses shown by Cooja. The
@@ -49,17 +65,22 @@ example addresses use the prefix from the requested setup.
 
 ## Run
 
-1. Start Cooja and open `cooja/smart-home.csc`.
+1. Start Cooja and open `cooja/smart-home.csc`or `./scripts/run_cooja.sh`
 2. Build all six mote firmwares with `CONTIKI_NG=$HOME/contiki-ng ./scripts/build_motes.sh`
    (or let Cooja compile them from the `.csc`). Start the border router as the RPL root.
 3. In a Linux terminal, connect the slip radio:
 
+   [reference] (https://docs.contiki-ng.org/en/develop/doc/tutorials/RPL-border-router.html)
+
    ```bash
-   sudo ./tools/tunslip6 -a 127.0.0.1 -p 60001 fd00::1/64
+   sudo $CONTIKI_NG/serial-io/tunslip6 -a 127.0.0.1 -p 60001 fd00::1/64
+   ```
+   or
+
+    ```bash
+   ./scripts/start_border_router.sh
    ```
 
-   `tools/tunslip6` is supplied by the Contiki-NG checkout. If your checkout uses
-   another path, run its `tunslip6` script from there.
 4. Verify the tunnel and route:
 
    ```bash
@@ -76,6 +97,13 @@ example addresses use the prefix from the requested setup.
    pip install -r requirements.txt
    python3 app.py
    ```
+
+   or
+
+   ```bash
+   ./scripts/start_flask.sh
+   ```
+
 6. Open `http://127.0.0.1:5000` locally, or `http://LINUX_IPV4_ADDRESS:5000`
    from another device on the same LAN.
 
